@@ -1,0 +1,431 @@
+[2026-05-08T14:10:51] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:10:51] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:10:51] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:10:51] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:10:51] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T14:10:51] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T14:10:51] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-125","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:10:51] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T14:10:51] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T14:10:51] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="pYXtSp0yX5quSam2IPJNI51UbFfmDx3MHHTzQFOH5tg="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 14:10:51 GMT
+v-c-client-id: 
+Digest:  SHA-256=6fbTsgrFHuuzIBHX9fn9/tkSrm+tHVs9iLJTUJe7kB0=
+[2026-05-08T14:10:51] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-125","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:10:52] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T14:10:52] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T14:10:52] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T14:31:49] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:31:49] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:31:49] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:31:49] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:31:49] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T14:31:49] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T14:31:49] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-126","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:31:49] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T14:31:49] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T14:31:49] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="HJ0rVatbGtha6ljO++lIK49TxxtcUWlUOfRgn1P/deg="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 14:31:49 GMT
+v-c-client-id: 
+Digest:  SHA-256=xdcCpmq8UKn0BD5Vg5NeNGEr6XI3St7ByVCH0v5f1uM=
+[2026-05-08T14:31:49] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-126","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:31:53] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T14:31:53] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T14:31:53] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T14:37:57] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:37:57] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:37:57] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:37:57] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:37:57] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T14:37:57] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T14:37:57] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-127","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:37:57] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T14:37:57] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T14:37:57] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="R0Z6bL3fCCRETWrKdHze96oxktIsucH1DP187uZfkXc="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 14:37:57 GMT
+v-c-client-id: 
+Digest:  SHA-256=XIIgyvOT6H1RH/lPMb0PlHzSdoddZh5XpIjzurKwlEA=
+[2026-05-08T14:37:57] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-127","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:37:58] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T14:37:58] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T14:37:58] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(451): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T14:38:28] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:38:28] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:38:28] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:38:28] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:38:28] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T14:38:28] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T14:38:28] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-128","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:38:28] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T14:38:28] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T14:38:28] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="VRvVa9ldxMYtc8FADt9PvU+sMoXuP6+BJurY2FKgRdw="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 14:38:28 GMT
+v-c-client-id: 
+Digest:  SHA-256=YB1nWOrE6wMxW5rj+g6CY/r1IfdkfUhz7G5CIDQAjyA=
+[2026-05-08T14:38:28] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-128","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:38:29] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T14:38:29] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T14:38:29] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(451): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T14:47:18] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:47:18] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:47:18] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T14:47:18] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T14:47:18] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T14:47:18] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T14:47:18] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-129","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:47:18] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T14:47:18] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T14:47:18] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="ktp6AncQA7SJIRjz7spJbsUrbm0Hrrzczz5DENLq6DM="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 14:47:18 GMT
+v-c-client-id: 
+Digest:  SHA-256=zYz8UGeTeI+Uki1l05CDoTK/9q/YWGDy88YfB7SNikM=
+[2026-05-08T14:47:18] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-129","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T14:47:18] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T14:47:18] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T14:47:18] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(451): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T15:07:02] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T15:07:02] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T15:07:02] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T15:07:02] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T15:07:02] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T15:07:02] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T15:07:02] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-130","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T15:07:02] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T15:07:02] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T15:07:02] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="TRoD7UpLu1kMl8VsUQbCvOWfS6iJ+/y2PILXlVTeAm8="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 15:07:02 GMT
+v-c-client-id: 
+Digest:  SHA-256=Lk5IOzZJQ5+wYtdVuCa1D0fhW2trfYFWwkgDj8LS3Iw=
+[2026-05-08T15:07:02] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-130","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T15:07:03] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T15:07:03] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T15:07:03] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(451): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T15:31:23] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T15:31:23] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T15:31:23] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T15:31:23] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = apitest.cybersource.com
+[2026-05-08T15:31:23] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T15:31:23] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T15:31:23] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-131","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T15:31:23] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T15:31:23] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T15:31:23] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_ts47i00061
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="gvp49+6/xelU7eRK2OKF5cB3ALO6FNJ6jyavkjjClM0="
+Host: apitest.cybersource.com
+Date: Fri, 08 May 2026 15:31:23 GMT
+v-c-client-id: 
+Digest:  SHA-256=NlJCtMeNn8GzTj2j5o27byToUPFK/JEJ9j/JLacnQwI=
+[2026-05-08T15:31:23] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-131","partner":{"developerId":"LCBORMB1"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx4242","expirationMonth":"xxxx","expirationYear":"27","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"1755.00","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"","address1":"test address","locality":"test address - 02125","administrativeArea":"Unknown","postalCode":"02125","country":"AU","email":"xxxxx","phoneNumber":""}}}
+[2026-05-08T15:31:24] [DEBUG] [ApiClient] : HTTP Response Body:
+{"response":{"rmsg":"Authentication Failed"}}
+[2026-05-08T15:31:24] [ERROR] [ApiClient] : ApiException : [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments)
+[2026-05-08T15:31:24] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [401] Error connecting to the API (https://apitest.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(451): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-08T18:12:26] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T18:12:26] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-08T18:12:26] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-08T18:12:26] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-08T18:12:26] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-08T18:12:26] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-08T18:12:26] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx6595","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"732.90","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"110 JOHNSON STREET","locality":"110 JOHNSON STREET - 3860","administrativeArea":"Unknown","postalCode":"3860","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx4"}}}
+[2026-05-08T18:12:26] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-08T18:12:26] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-08T18:12:26] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="JQofz/bdnvOZeHgzQZOXinLLNV5qgKvGzNXFxzQnkuo="
+Host: api.cybersource.com
+Date: Fri, 08 May 2026 18:12:26 GMT
+v-c-client-id: 
+Digest:  SHA-256=kzKxPWDAJ/gRDwXcbYdQCPf8a29fBETLNJNW27J/e3I=
+[2026-05-08T18:12:26] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx6595","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"732.90","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"110 JOHNSON STREET","locality":"110 JOHNSON STREET - 3860","administrativeArea":"Unknown","postalCode":"3860","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx4"}}}
+[2026-05-08T18:12:28] [DEBUG] [ApiClient] : HTTP Response Body:
+{"_links":{"authReversal":{"method":"POST","href":"\/pts\/v2\/payments\/7782279469636803603902\/reversals"},"self":{"method":"GET","href":"\/pts\/v2\/payments\/7782279469636803603902"},"capture":{"method":"POST","href":"\/pts\/v2\/payments\/7782279469636803603902\/captures"}},"clearingInformation":{"accountfundingSource":"D"},"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"consumerAuthenticationInformation":{"token":"xxxxx\/xxxxx+xxxxx+xxxxx"},"id":"7782279469636803603902","orderInformation":{"amountDetails":{"authorizedAmount":"732.90","currency":"AUD"}},"paymentAccountInformation":{"card":{"type":"xxxxx"}},"paymentInformation":{"accountFeatures":{"category":"G"},"tokenizedCard":{"type":"xxxxx"},"scheme":"VISA DEBIT","bin":"463925xxxxx","accountType":"Visa Business","issuer":"NATIONAL AUSTRALIA BANK LIMITED","card":{"type":"xxxxx"},"binCountry":"AU"},"processorInformation":{"systemTraceAuditNumber":"848948","paymentAccountReferenceNumber":"V0010015825091857191891973274","merchantNumber":"00002547048912","approvalCode":"655403","cardVerification":{"resultCodeRaw":"M","resultCode":"M"},"responseDetails":"#*#*P1*\\00037","networkTransactionId":"586128295470524","settlementDate":"6138","retrievalReferenceNumber":"612808848948","transactionId":"586128295470524","responseCode":"00","avs":{"code":"U","codeRaw":"U"}},"reconciliationId":"7782279469636803603902","riskInformation":{"localTime":"18:12:26","score":{"result":"8","modelUsed":"default_aunz"},"infoCodes":{"address":["UNV-ADDR"],"suspicious":["RISK-TB"],"internet":["FREE-EM"]},"profile":{"earlyDecision":"ACCEPT","name":"Live Payments profile","action":"PAYERAUTH_SKIP","selectorRule":"Live Payments profile"},"casePriority":"3"},"status":"AUTHORIZED","submitTimeUtc":"2026-05-08T08:12:28Z"}
+[2026-05-08T18:12:28] [DEBUG] [PaymentsApi] : Response Headers :
+HTTP/1.1 201 Created
+cache-control = no-cache, no-store, must-revalidate
+Pragma = no-cache
+expires = -1
+Strict-Transport-Security = max-age=31536000
+content-type = application/hal+json
+content-length = 1869
+x-response-time = 1244ms
+X-OPNET-Transaction-Trace = 42a473a3-a284-44a1-b297-e0d70f901038-1787384-252274
+X-RequestID = 7782279469636803603902
+v-c-correlation-id = 670f1f82-6fbc-442b-9349-d8d269c0bd7f
+[2026-05-08T18:12:28] [INFO] [PaymentsApi] : CALL TO METHOD createPayment ENDED
+[2026-05-08T18:12:28] [INFO] [CaptureApi] : CALL TO METHOD capturePayment STARTED
+[2026-05-08T18:12:28] [DEBUG] [CaptureApi] : Resource : POST /pts/v2/payments/7782279469636803603902/captures
+[2026-05-08T18:12:28] [DEBUG] [CaptureApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"orderInformation":{"amountDetails":{"totalAmount":"732.90","currency":"AUD"}}}
+[2026-05-08T18:12:28] [DEBUG] [CaptureApi] : Return Type : \CyberSource\Model\PtsV2PaymentsCapturesPost201Response
+[2026-05-08T18:12:28] [INFO] [ApiClient] : CALLING API "/pts/v2/payments/7782279469636803603902/captures" STARTED
+[2026-05-08T18:12:28] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="GPWuYOKBpvUZJfEXU5RXRhPdh+OStKM+seNHHhpv4wA="
+Host: api.cybersource.com
+Date: Fri, 08 May 2026 18:12:28 GMT
+v-c-client-id: 
+Digest:  SHA-256=RkE6R/s/gz2uiqkWHuGo3+QwpWLTsnM5/OIh9BW6X90=
+[2026-05-08T18:12:28] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"orderInformation":{"amountDetails":{"totalAmount":"732.90","currency":"AUD"}}}
+[2026-05-08T18:12:29] [DEBUG] [ApiClient] : HTTP Response Body:
+{"_links":{"void":{"method":"POST","href":"\/pts\/v2\/captures\/7782279492186318703862\/voids"},"self":{"method":"GET","href":"\/pts\/v2\/captures\/7782279492186318703862"}},"clientReferenceInformation":{"code":"RCS-2026-132","partner":{"developerId":"S2TBCVPH"}},"id":"7782279492186318703862","orderInformation":{"amountDetails":{"totalAmount":"732.90","currency":"AUD"}},"reconciliationId":"7782279469636803603902","status":"PENDING","submitTimeUtc":"2026-05-08T08:12:29Z"}
+[2026-05-08T18:12:29] [DEBUG] [CaptureApi] : Response Headers :
+HTTP/1.1 201 Created
+cache-control = no-cache, no-store, must-revalidate
+Pragma = no-cache
+expires = -1
+Strict-Transport-Security = max-age=31536000
+content-type = application/hal+json
+content-length = 466
+x-response-time = 77ms
+X-OPNET-Transaction-Trace = aa53be50-5d24-4b22-9b2f-3e49b5911f35-1824978-314483
+X-RequestID = 7782279492186318703862
+Connection = keep-alive
+v-c-correlation-id = 91a625e9-fee6-4ff2-b8de-cff87122d3ac
+[2026-05-08T18:12:29] [INFO] [CaptureApi] : CALL TO METHOD capturePayment ENDED

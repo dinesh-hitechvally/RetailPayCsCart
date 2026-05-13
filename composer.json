@@ -1,0 +1,5 @@
+{
+    "require": {
+        "cybersource/rest-client-php": "0.0.55"
+    }
+}

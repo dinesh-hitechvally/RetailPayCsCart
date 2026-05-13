@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RetailPay Payment Gateway 1.0\n"
+"Report-Msgid-Bugs-To: support@retailpay.com\n"
+"POT-Creation-Date: 2024-01-01 12:00+0000\n"
+"PO-Revision-Date: 2024-01-01 12:00+0000\n"
+"Last-Translator: Dinesh Ghimire <dinesh@hitechvalley.com.au>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "RetailPay Payment Gateway"
+msgstr "RetailPay Payment Gateway"
+
+msgid "Accept payments via RetailPay payment gateway. Supports credit card payments, digital wallets, and bank transfers."
+msgstr "Accept payments via RetailPay payment gateway. Supports credit card payments, digital wallets, and bank transfers."
+
+msgid "API Key"
+msgstr "API Key"
+
+msgid "Your RetailPay API key from the merchant dashboard"
+msgstr "Your RetailPay API key from the merchant dashboard"
+
+msgid "Merchant ID"
+msgstr "Merchant ID"
+
+msgid "Your RetailPay merchant ID"
+msgstr "Your RetailPay merchant ID"
+
+msgid "Enable Test Mode"
+msgstr "Enable Test Mode"
+
+msgid "Enable test mode for sandbox testing"
+msgstr "Enable test mode for sandbox testing"
+
+msgid "API URL"
+msgstr "API URL"
+
+msgid "RetailPay API endpoint URL (leave empty for default)"
+msgstr "RetailPay API endpoint URL (leave empty for default)"
+
+msgid "Currency"
+msgstr "Currency"
+
+msgid "Payment currency"
+msgstr "Payment currency"
+
+msgid "US Dollar"
+msgstr "US Dollar"
+
+msgid "Euro"
+msgstr "Euro"
+
+msgid "British Pound"
+msgstr "British Pound"
+
+msgid "Canadian Dollar"
+msgstr "Canadian Dollar"
+
+msgid "Australian Dollar"
+msgstr "Australian Dollar"
+
+msgid "Japanese Yen"
+msgstr "Japanese Yen"
+
+msgid "Payment Methods"
+msgstr "Payment Methods"
+
+msgid "Accepted payment methods"
+msgstr "Accepted payment methods"
+
+msgid "Credit Cards"
+msgstr "Credit Cards"
+
+msgid "Debit Cards"
+msgstr "Debit Cards"
+
+msgid "Digital Wallets"
+msgstr "Digital Wallets"
+
+msgid "Bank Transfer"
+msgstr "Bank Transfer"
+
+msgid "Auto Capture"
+msgstr "Auto Capture"
+
+msgid "Automatically capture payments"
+msgstr "Automatically capture payments"
+
+msgid "Debug Mode"
+msgstr "Debug Mode"
+
+msgid "Enable debug logging"
+msgstr "Enable debug logging"
+
+msgid "Request Timeout"
+msgstr "Request Timeout"
+
+msgid "API request timeout in seconds"
+msgstr "API request timeout in seconds"
+
+msgid "Retry Attempts"
+msgstr "Retry Attempts"
+
+msgid "Number of retry attempts for failed requests"
+msgstr "Number of retry attempts for failed requests"
+
+msgid "General Settings"
+msgstr "General Settings"
+
+msgid "Payment Settings"
+msgstr "Payment Settings"
+
+msgid "Advanced Settings"
+msgstr "Advanced Settings"
+
+msgid "retailpay_error_api_key_required"
+msgstr "API Key is required for RetailPay integration"
+
+msgid "retailpay_error_merchant_id_required"
+msgstr "Merchant ID is required for RetailPay integration"
+
+msgid "retailpay_error_invalid_api_url"
+msgstr "Invalid API URL format"
+
+msgid "retailpay_error_invalid_timeout"
+msgstr "Timeout must be a positive number"
+
+msgid "retailpay_error_invalid_retry_attempts"
+msgstr "Retry attempts must be a non-negative number"
+
+msgid "payment_status_success"
+msgstr "Payment completed successfully"
+
+msgid "payment_status_pending"
+msgstr "Payment is pending"
+
+msgid "payment_status_failed"
+msgstr "Payment failed"
+
+msgid "unknown_payment_status"
+msgstr "Unknown payment status"
+
+msgid "invalid_signature"
+msgstr "Invalid payment signature"
+
+msgid "RetailPay"
+msgstr "RetailPay"
+
+msgid "retailpay_payment_processing"
+msgstr "Processing payment via RetailPay..."
+
+msgid "retailpay_payment_success"
+msgstr "Payment processed successfully via RetailPay"
+
+msgid "retailpay_payment_failed"
+msgstr "Payment failed via RetailPay"
+
+msgid "retailpay_connection_error"
+msgstr "Unable to connect to RetailPay payment gateway"
+
+msgid "retailpay_configuration_error"
+msgstr "RetailPay payment gateway is not properly configured"
+
+msgid "retailpay_test_mode_active"
+msgstr "RetailPay is running in test mode"
+
+msgid "retailpay_live_mode_active"
+msgstr "RetailPay is running in live mode"
+
+msgid "retailpay_api_key_description"
+msgstr "Your RetailPay API key from the merchant dashboard"
+
+msgid "retailpay_merchant_id_description"
+msgstr "Your RetailPay merchant ID"
+
+msgid "retailpay_test_mode_description"
+msgstr "Enable test mode for sandbox testing"
+
+msgid "retailpay_api_url_description"
+msgstr "RetailPay API endpoint URL (leave empty for default)"
+
+msgid "retailpay_currency_description"
+msgstr "Payment currency for transactions"
+
+msgid "retailpay_payment_methods_description"
+msgstr "Select accepted payment methods"
+
+msgid "retailpay_auto_capture_description"
+msgstr "Automatically capture payments"
+
+msgid "retailpay_debug_mode_description"
+msgstr "Enable debug logging for troubleshooting"
+
+msgid "retailpay_timeout_description"
+msgstr "API request timeout in seconds"
+
+msgid "retailpay_retry_attempts_description"
+msgstr "Number of retry attempts for failed requests"
+
+msgid "test_mode"
+msgstr "Test Mode"
+
+msgid "api_key"
+msgstr "API Key"
+
+msgid "merchant_id"
+msgstr "Merchant ID"
+
+msgid "api_url"
+msgstr "API URL"
+
+msgid "currency"
+msgstr "Currency"
+
+msgid "payment_methods"
+msgstr "Payment Methods"
+
+msgid "auto_capture"
+msgstr "Auto Capture"
+
+msgid "debug_mode"
+msgstr "Debug Mode"
+
+msgid "request_timeout"
+msgstr "Request Timeout"
+
+msgid "retry_attempts"
+msgstr "Retry Attempts"
+
+msgid "us_dollar"
+msgstr "US Dollar"
+
+msgid "euro"
+msgstr "Euro"
+
+msgid "british_pound"
+msgstr "British Pound"
+
+msgid "canadian_dollar"
+msgstr "Canadian Dollar"
+
+msgid "australian_dollar"
+msgstr "Australian Dollar"
+
+msgid "japanese_yen"
+msgstr "Japanese Yen"
+
+msgid "credit_cards"
+msgstr "Credit Cards"
+
+msgid "debit_cards"
+msgstr "Debit Cards"
+
+msgid "digital_wallets"
+msgstr "Digital Wallets"
+
+msgid "bank_transfer"
+msgstr "Bank Transfer"
+
+msgid "credit_card_number"
+msgstr "Credit Card Number"
+
+msgid "valid_thru"
+msgstr "Valid Thru (MM/YY)"
+
+msgid "cvv2"
+msgstr "CVV2"
+
+msgid "retailpay_environment"
+msgstr "Environment"
+
+msgid "retailpay_staging"
+msgstr "Staging"
+
+msgid "retailpay_production"
+msgstr "Production"
+
+msgid "retailpay_staging_settings"
+msgstr "Staging Settings"
+
+msgid "retailpay_production_settings"
+msgstr "Production Settings"
+
+msgid "retailpay_merchant_id_staging"
+msgstr "Merchant ID (Staging)"
+
+msgid "retailpay_api_key_staging"
+msgstr "API Key (Staging)"
+
+msgid "retailpay_secret_key_staging"
+msgstr "Secret Key (Staging)"
+
+msgid "retailpay_merchant_id_production"
+msgstr "Merchant ID (Production)"
+
+msgid "retailpay_api_key_production"
+msgstr "API Key (Production)"
+
+msgid "retailpay_secret_key_production"
+msgstr "Secret Key (Production)" 

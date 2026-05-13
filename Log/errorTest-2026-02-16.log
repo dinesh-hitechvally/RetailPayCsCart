@@ -1,0 +1,15 @@
+[2026-02-16T10:54:06] [ERROR] [ApiClient] : ApiException : [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments)
+[2026-02-16T10:54:06] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}

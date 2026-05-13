@@ -1,0 +1,200 @@
+[2026-05-07T10:33:08] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:33:08] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:33:08] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:33:08] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:33:08] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-07T10:33:08] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-07T10:33:08] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-121","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:33:08] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-07T10:33:08] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-07T10:33:08] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="SnjXlqmacQ1F60v1IiDrwxlgi+76Q65etWP+Bw5VbSU="
+Host: api.cybersource.com
+Date: Thu, 07 May 2026 10:33:08 GMT
+v-c-client-id: 
+Digest:  SHA-256=BUyXgZ95s1MaXX2uviwBwebhYYOpPl6Hxej14PJyENc=
+[2026-05-07T10:33:08] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-121","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:33:09] [DEBUG] [ApiClient] : HTTP Response Body:
+{"id":"7781139894746608103847","submitTimeUtc":"2026-05-07T00:33:09Z","status":"INVALID_REQUEST","reason":"INVALID_DATA","message":"Declined - One or more fields in the request contains invalid data","details":[{"field":"orderInformation.billTo.locality","reason":"INVALID_DATA"}]}
+[2026-05-07T10:33:09] [ERROR] [ApiClient] : ApiException : [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments)
+[2026-05-07T10:33:09] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-07T10:34:03] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:34:03] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:34:03] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:34:03] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:34:03] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-07T10:34:03] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-07T10:34:03] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-122","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:34:03] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-07T10:34:03] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-07T10:34:03] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="+eK++ZXhQW/2GFgaRjpRujKLkeA1Yd3/6Wz/HRLp7Ek="
+Host: api.cybersource.com
+Date: Thu, 07 May 2026 10:34:03 GMT
+v-c-client-id: 
+Digest:  SHA-256=wMLSWLjqQAs4BQcJBpLQ8SHXIE2Rsx3WAaKRV5iTNXU=
+[2026-05-07T10:34:03] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-122","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:34:05] [DEBUG] [ApiClient] : HTTP Response Body:
+{"id":"7781140447416023003852","submitTimeUtc":"2026-05-07T00:34:05Z","status":"INVALID_REQUEST","reason":"INVALID_DATA","message":"Declined - One or more fields in the request contains invalid data","details":[{"field":"orderInformation.billTo.locality","reason":"INVALID_DATA"}]}
+[2026-05-07T10:34:05] [ERROR] [ApiClient] : ApiException : [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments)
+[2026-05-07T10:34:05] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-07T10:34:55] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:34:55] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:34:55] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:34:55] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:34:55] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-07T10:34:55] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-07T10:34:55] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-123","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:34:55] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-07T10:34:55] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-07T10:34:55] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="dtA3oRlCcrCd7es3s6gcdl0RMwdufi7nHkeXvPCNajw="
+Host: api.cybersource.com
+Date: Thu, 07 May 2026 10:34:55 GMT
+v-c-client-id: 
+Digest:  SHA-256=LXyTZzJzLS6do7gm/pA3I/skZ72qsvGEs4ERiEY5Mm4=
+[2026-05-07T10:34:55] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-123","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:34:56] [DEBUG] [ApiClient] : HTTP Response Body:
+{"id":"7781140963746927403851","submitTimeUtc":"2026-05-07T00:34:56Z","status":"INVALID_REQUEST","reason":"INVALID_DATA","message":"Declined - One or more fields in the request contains invalid data","details":[{"field":"orderInformation.billTo.locality","reason":"INVALID_DATA"}]}
+[2026-05-07T10:34:56] [ERROR] [ApiClient] : ApiException : [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments)
+[2026-05-07T10:34:56] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}
+[2026-05-07T10:38:36] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:38:36] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:38:36] [INFO] [MerchantConfiguration] : APPLICATION LOGGING START:
+
+[2026-05-07T10:38:36] [INFO] [MerchantConfiguration] : CONFIGURATION INFORMATION :
+authenticationType  = HTTP_SIGNATURE
+enableLogging  = 1
+debugLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/debugTest.log
+errorLogFile  = /home/retailcares/public_html/app/addons/retailpay/Services/../Log/errorTest.log
+RunEnvironment  = api.cybersource.com
+[2026-05-07T10:38:36] [INFO] [PaymentsApi] : CALL TO METHOD createPayment STARTED
+[2026-05-07T10:38:36] [DEBUG] [PaymentsApi] : Resource : POST /pts/v2/payments
+[2026-05-07T10:38:36] [DEBUG] [PaymentsApi] : Body Parameter :
+{"clientReferenceInformation":{"code":"RCS-2026-124","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:38:36] [DEBUG] [PaymentsApi] : Return Type : \CyberSource\Model\PtsV2PaymentsPost201Response
+[2026-05-07T10:38:36] [INFO] [ApiClient] : CALLING API "/pts/v2/payments" STARTED
+[2026-05-07T10:38:36] [DEBUG] [ApiClient] : Request Headers :
+Accept:  application/hal+json;charset=utf-8
+Content-Type:  application/json
+v-c-merchant-id: livegroup_pd47i00106
+Signature: keyid="XXXXX", algorithm="HmacSHA256", headers="host date request-target digest v-c-merchant-id", signature="TuQ9YnVINm1AjvMDK+yHKlK55FhKeK9w0Y5x0dMam2E="
+Host: api.cybersource.com
+Date: Thu, 07 May 2026 10:38:36 GMT
+v-c-client-id: 
+Digest:  SHA-256=qvCWw6bPmwnJVvBkKYn7jnC2C2/ZiSf9LOCNY7l+/Mw=
+[2026-05-07T10:38:36] [DEBUG] [ApiClient] : HTTP Request Body:
+{"clientReferenceInformation":{"code":"RCS-2026-124","partner":{"developerId":"S2TBCVPH"}},"processingInformation":{"capture":false},"paymentInformation":{"card":{"number":"xxxxx3230","expirationMonth":"xxxx","expirationYear":"28","securityCode":"xxxxx"}},"orderInformation":{"amountDetails":{"totalAmount":"2623.80","currency":"AUD"},"billTo":{"firstName":"xxxxx","lastName":"xxxxx","address1":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019","locality":"shop T21, Central West Shopping Centre, 67 Ashley St, Braybrook, Vic, 3019 - 3019","administrativeArea":"Unknown","postalCode":"3019","country":"AU","email":"xxxxx","phoneNumber":"+xxxxx8"}}}
+[2026-05-07T10:38:37] [DEBUG] [ApiClient] : HTTP Response Body:
+{"id":"7781143174706711303866","submitTimeUtc":"2026-05-07T00:38:37Z","status":"INVALID_REQUEST","reason":"INVALID_DATA","message":"Declined - One or more fields in the request contains invalid data","details":[{"field":"orderInformation.billTo.locality","reason":"INVALID_DATA"}]}
+[2026-05-07T10:38:37] [ERROR] [ApiClient] : ApiException : [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments)
+[2026-05-07T10:38:37] [ERROR] [PaymentsApi] : ApiException : CyberSource\ApiException: [400] Error connecting to the API (https://api.cybersource.com/pts/v2/payments) in /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/ApiClient.php:473
+Stack trace:
+#0 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(310): CyberSource\ApiClient->callApi()
+#1 /home/retailcares/public_html/app/addons/retailpay/vendor/cybersource/rest-client-php/lib/Api/PaymentsApi.php(236): CyberSource\Api\PaymentsApi->createPaymentWithHttpInfo()
+#2 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(103): CyberSource\Api\PaymentsApi->createPayment()
+#3 /home/retailcares/public_html/app/addons/retailpay/Services/Cybersource.php(432): Retailpay\Services\Cybersource->capturePayment()
+#4 /home/retailcares/public_html/app/addons/retailpay/payments/retailpay.php(105): Retailpay\Services\Cybersource->processPayment()
+#5 /home/retailcares/public_html/app/functions/fn.cart.php(1838): include('/home/retailcar...')
+#6 /home/retailcares/public_html/app/functions/fn.cart.php(10416): fn_start_payment()
+#7 /home/retailcares/public_html/app/controllers/frontend/checkout.php(416): fn_checkout_place_order()
+#8 /home/retailcares/public_html/app/functions/fn.control.php(728): include('/home/retailcar...')
+#9 /home/retailcares/public_html/app/functions/fn.control.php(459): fn_run_controller()
+#10 /home/retailcares/public_html/index.php(19): fn_dispatch()
+#11 {main}

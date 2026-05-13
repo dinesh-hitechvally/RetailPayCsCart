@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>retailpay</id>
+    <version>1.0</version>
+    <name>RetailPay - A Payment Gateway</name>
+    <description>Accept payments via RetailPay ( A payment gateway ). Supports credit card payments, digital wallets, and bank transfers.</description>
+    <priority>1000</priority>
+    <auto_install>MULTIVENDOR,ULTIMATE</auto_install>
+    <functions>
+        <item for="install">fn_retailpay_install</item>
+        <item for="uninstall">fn_retailpay_uninstall</item>
+    </functions>
+    <!-- Optional developer metadata -->
+    <authors>
+        <author>
+            <name>Dinesh Ghimire</name>
+            <email>dinesh@hitechvalley.com.au</email>
+            <url>https://retailcare.com.au</url>
+        </author>
+    </authors>
+
+    <!-- Optional: company/supplier for marketplace listing -->
+    <supplier>
+        <name>Dinesh Ghimire</name>
+        <email>dinesh@hitechvalley.com.au</email>
+        <url>https://retailcare.com.au</url>
+    </supplier>
+    <autoload>
+        <class name="Retailpay\Services\Cybersource" path="services/Cybersource.php"/>
+    </autoload>
+    <settings>
+        <sections>
+            <section id="general" name="General Settings">
+                <items>
+                    <item id="api_key" type="input" name="API Key" description="Your RetailPay API key from the merchant dashboard" />
+                    <item id="merchant_id" type="input" name="Merchant ID" description="Your RetailPay merchant ID" />
+                    <item id="test_mode" type="checkbox" name="Enable Test Mode" description="Enable test mode for sandbox testing" />
+                    <item id="api_url" type="input" name="API URL" description="RetailPay API endpoint URL (leave empty for default)" />
+                </items>
+            </section>
+            <section id="payment_settings" name="Payment Settings">
+                <items>
+                    <item id="currency" type="selectbox" name="Currency" description="Payment currency">
+                        <variants>
+                            <variant id="USD" name="US Dollar" />
+                            <variant id="EUR" name="Euro" />
+                            <variant id="GBP" name="British Pound" />
+                            <variant id="CAD" name="Canadian Dollar" />
+                            <variant id="AUD" name="Australian Dollar" />
+                            <variant id="JPY" name="Japanese Yen" />
+                        </variants>
+                    </item>
+                    <item id="payment_methods" type="checkbox" name="Payment Methods" description="Accepted payment methods">
+                        <variants>
+                            <variant id="credit_card" name="Credit Cards" />
+                            <variant id="debit_card" name="Debit Cards" />
+                            <variant id="digital_wallet" name="Digital Wallets" />
+                            <variant id="bank_transfer" name="Bank Transfer" />
+                        </variants>
+                    </item>
+                    <item id="auto_capture" type="checkbox" name="Auto Capture" description="Automatically capture payments" />
+                </items>
+            </section>
+            <section id="advanced" name="Advanced Settings">
+                <items>
+                    <item id="debug_mode" type="checkbox" name="Debug Mode" description="Enable debug logging" />
+                    <item id="timeout" type="input" name="Request Timeout" description="API request timeout in seconds" />
+                    <item id="retry_attempts" type="input" name="Retry Attempts" description="Number of retry attempts for failed requests" />
+                </items>
+            </section>
+        </sections>
+    </settings>
+</addon>
