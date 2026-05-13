@@ -107,8 +107,10 @@ class Cybersource
 
             $responseArray = ObjectSerializer::sanitizeForSerialization($apiResponse[0]);
             $data = [
-                'companyID' => $custInfo['companyID'] ?? null,
-                'orderCode' => $custInfo['orderCode'] ?? null,
+                'storefront_id' => $custInfo['storefront_id'] ?? null,
+                'company_id' => $custInfo['company_id'] ?? null,
+                'customer_id' => $custInfo['customer_id'] ?? null,
+                'order_id' => $custInfo['order_id'] ?? null,
                 'amount' => $custInfo['amount'],
                 'paymentID' => $paymentId,
                 'body' => json_encode($responseArray),
@@ -120,7 +122,8 @@ class Cybersource
                 print_r($data);
                 echo '</pre>';
             }
-            //db_query("INSERT INTO ?:cybersource_authorize_details ?e", $data);
+            // Log successful authorization
+            db_query("INSERT INTO ?:cybersource_authorize_details ?e", $data);
 
             if ($status === 'AUTHORIZED') {
                 return $this->captureAuthorizedPayment($paymentId, $order);
@@ -188,8 +191,10 @@ class Cybersource
 
             $responseArray = ObjectSerializer::sanitizeForSerialization($captureResponse[0]);
             $data = [
-                'companyID' => $custInfo['companyID'],
-                'orderCode' => $custInfo['orderCode'],
+                'storefront_id' => $custInfo['storefront_id'] ?? null,
+                'company_id' => $custInfo['company_id'] ?? null,
+                'customer_id' => $custInfo['customer_id'] ?? null,
+                'order_id' => $custInfo['order_id'] ?? null,
                 'amount' => $custInfo['amount'],
                 'captureID' => $captureID,
                 'paymentID' => $paymentId,
@@ -204,7 +209,8 @@ class Cybersource
                 echo '</pre>';
             }
 
-            //db_query("INSERT INTO ?:cybersource_capture_details ?e", $data);
+            // Log successful capture
+            db_query("INSERT INTO ?:cybersource_capture_details ?e", $data);
 
             return [
                 'success' => in_array($captureStatus, ['PENDING', 'COMPLETED']),
@@ -295,8 +301,10 @@ class Cybersource
         $responseHeaders = $e->getResponseHeaders();
     
         $data = [
-            'companyID'  => $custInfo['companyID'] ?? null,
-            'orderCode'  => $custInfo['orderCode'] ?? null,
+            'storefront_id'  => $custInfo['storefront_id'] ?? null,
+            'company_id'  => $custInfo['company_id'] ?? null,
+            'customer_id'  => $custInfo['customer_id'] ?? null,
+            'order_id'  => $custInfo['order_id'] ?? null,
             'amount'     => $custInfo['amount'] ?? null,
             'paymentID'  => $custInfo['paymentID'] ?? null,
     
@@ -312,7 +320,20 @@ class Cybersource
             echo '</pre>';
         }
     
+        // Log to authorize details table
         db_query("INSERT INTO ?:cybersource_authorize_details ?e", $data);
+        
+        // Also log to error log table
+        $this->logError(
+            $custInfo['storefront_id'] ?? null,
+            $custInfo['company_id'] ?? null,
+            $custInfo['customer_id'] ?? null,
+            $custInfo['order_id'] ?? null,
+            $e->getCode(),
+            'Authorization Exception',
+            $e->getMessage(),
+            $this->safeJsonEncode($responseBody)
+        );
         
     }
 
@@ -327,8 +348,10 @@ class Cybersource
     {
 
         $data = [
-            'companyID' => $custInfo['companyID'] ?? null,
-            'orderCode' => $custInfo['orderCode'] ?? null,
+            'storefront_id' => $custInfo['storefront_id'] ?? null,
+            'company_id' => $custInfo['company_id'] ?? null,
+            'customer_id' => $custInfo['customer_id'] ?? null,
+            'order_id' => $custInfo['order_id'] ?? null,
             'amount' => $custInfo['amount'],
             'captureID' => null,
             'paymentID' => null,
@@ -337,7 +360,20 @@ class Cybersource
             'header' => json_encode($e->getResponseHeaders()),
         ];
 
-        //db_query("INSERT INTO ?:cybersource_capture_details ?e", $data);
+        // Log capture exception
+        db_query("INSERT INTO ?:cybersource_capture_details ?e", $data);
+        
+        // Also log to error log table
+        $this->logError(
+            $custInfo['storefront_id'] ?? null,
+            $custInfo['company_id'] ?? null,
+            $custInfo['customer_id'] ?? null,
+            $custInfo['order_id'] ?? null,
+            $e->getCode(),
+            'Capture Exception',
+            $e->getMessage(),
+            $this->safeJsonEncode($e->getResponseBody())
+        );
 
     }
 
@@ -351,8 +387,10 @@ class Cybersource
     {
 
         $data = [
-            'companyID' => $custInfo['companyID'] ?? null,
-            'orderCode' => $custInfo['orderCode'] ?? null,
+            'storefront_id' => $custInfo['storefront_id'] ?? null,
+            'company_id' => $custInfo['company_id'] ?? null,
+            'customer_id' => $custInfo['customer_id'] ?? null,
+            'order_id' => $custInfo['order_id'] ?? null,
             'amount' => $custInfo['amount'],
             'paymentID' => null,
             'refundID' => null,
@@ -361,7 +399,20 @@ class Cybersource
             'header' => json_encode($e->getResponseHeaders()),
         ];
 
+        // Log refund exception
         db_query("INSERT INTO ?:cybersource_refund_payments ?e", $data);
+        
+        // Also log to error log table
+        $this->logError(
+            $custInfo['storefront_id'] ?? null,
+            $custInfo['company_id'] ?? null,
+            $custInfo['customer_id'] ?? null,
+            $custInfo['order_id'] ?? null,
+            $e->getCode(),
+            'Refund Exception',
+            $e->getMessage(),
+            $this->safeJsonEncode($e->getResponseBody())
+        );
     }
 
     /**
@@ -371,8 +422,9 @@ class Cybersource
      *     @type string 'paymentID'   Required.
      *     @type string 'amount'      Required.
      *     @type string 'currency'    Required.
-     *     @type int    'companyID'   Required.
-     *     @type string 'orderCode'   Required.
+     *     @type int    'storefront_id'   Optional.
+     *     @type int    'company_id'   Required.
+     *     @type int    'order_id'   Required.
      *     @type string 'reason'      Optional.
      * }
      *
@@ -385,7 +437,7 @@ class Cybersource
         $refundApi = new RefundApi($apiClient);
 
         $clientReferenceInformation = new Ptsv2paymentsidrefundsClientReferenceInformation([
-            'code' => $data['orderCode'],
+            'code' => 'RCS-' . date('Y') . '-' . $data['order_id'],
         ]);
 
         //dump($clientReferenceInformation->getPartner());
@@ -415,8 +467,10 @@ class Cybersource
             $responseArray = ObjectSerializer::sanitizeForSerialization($refundResponse[0]);
 
             db_query("INSERT INTO ?:cybersource_refund_payments ?e", [
-                'companyID' => $data['companyID'],
-                'orderCode' => $data['orderCode'],
+                'storefront_id' => $data['storefront_id'] ?? null,
+                'company_id' => $data['company_id'] ?? null,
+                'customer_id' => $data['customer_id'] ?? null,
+                'order_id' => $data['order_id'] ?? null,
                 'amount' => $data['amount'],
                 'refundID' => $refundID,
                 'paymentID' => $data['paymentID'],
@@ -440,6 +494,43 @@ class Cybersource
 
             $this->saveRefundException($e, $data);
             return $this->handleApiException($e);
+        }
+    }
+
+    /**
+     * Log errors to the error log table
+     *
+     * @param int|null $storefront_id Storefront ID
+     * @param int|null $company_id Company ID
+     * @param int|null $customer_id Customer ID
+     * @param int|null $order_id Order ID
+     * @param int|null $errorCode Error code
+     * @param string $errorMessage Error message
+     * @param string|null $exceptionMessage Exception message
+     * @param string|null $responseData Response data
+     * @return void
+     */
+    private function logError($storefront_id = null, $company_id = null, $customer_id = null, $order_id = null, $errorCode = null, $errorMessage = '', $exceptionMessage = null, $responseData = null)
+    {
+        try {
+            $data = [
+                'storefront_id' => $storefront_id,
+                'company_id' => $company_id,
+                'customer_id' => $customer_id,
+                'order_id' => $order_id,
+                'error_code' => $errorCode,
+                'error_message' => $errorMessage,
+                'exception_message' => $exceptionMessage,
+                'response_data' => $responseData,
+                'stack_trace' => null,
+            ];
+            
+            db_query("INSERT INTO ?:cybersource_error_logs ?e", $data);
+        } catch (Exception $logException) {
+            // Silently fail if logging fails
+            if (defined('RETAIL_PAY_DEBUG') && RETAIL_PAY_DEBUG) {
+                error_log('Failed to log error: ' . $logException->getMessage());
+            }
         }
     }
 

@@ -95,8 +95,10 @@ if ($mode === 'place_order') {
             ],
         ],
         'custInfo' => [
-            'companyID' => '1',
-            'orderCode' => $orderCode,
+            'storefront_id' => $order_info['storefront_id'] ?? 0,
+            'company_id' => $order_info['company_id'] ?? 1,
+            'customer_id' => $order_info['user_id'] ?? 0,
+            'order_id' => $order_id,
             'amount' => $order_info['total'],
         ],
     ];
